@@ -347,7 +347,7 @@ export default function Home() {
               </a>
 
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/alok-thakur-976142310/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -514,7 +514,7 @@ export default function Home() {
             />
 
             <a
-              href="https://github.com"
+              href="https://github.com/alokthakur1472-creator"
               target="_blank"
               rel="noreferrer"
               className="mb-14 inline-flex items-center gap-2 text-sm font-medium text-[#647c72] hover:gap-4"
@@ -627,7 +627,7 @@ export default function Home() {
               </p>
 
               <a
-                href="mailto:hello@example.com"
+                href="mailto:hello@alokthakur1472@gmail.com"
                 className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#252823] transition-all hover:bg-[#dce7df]"
               >
                 Say hello <ArrowUpRight size={17} />
