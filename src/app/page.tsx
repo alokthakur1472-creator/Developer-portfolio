@@ -357,7 +357,7 @@ export default function Home() {
               </a>
 
               <a
-                href="mailto:hello@example.com"
+                href="mailto:alokthakur1472@gmail.com"
                 aria-label="Email"
                 className="text-[#777873] transition-colors hover:text-[#20211f]"
               >
@@ -627,7 +627,7 @@ export default function Home() {
               </p>
 
               <a
-                href="mailto:hello@alokthakur1472@gmail.com"
+                href="mailto:alokthakur1472@gmail.com"
                 className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#252823] transition-all hover:bg-[#dce7df]"
               >
                 Say hello <ArrowUpRight size={17} />
