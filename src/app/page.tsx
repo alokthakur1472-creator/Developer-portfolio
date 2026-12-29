@@ -1,5 +1,4 @@
-
-
+﻿
 "use client";
 
 import { useState } from "react";
@@ -55,10 +54,15 @@ const skills = [
   "Matplotlib",
   "Ollama",
   "Qwen 2.5",
+  "Sentence Transformers",
+  "ChromaDB",
+  "RAG",
+  "OpenAI API",
   "Git",
   "GitHub",
   "Vite",
 ];
+
 const projects = [
   {
     number: "01",
@@ -79,6 +83,7 @@ const projects = [
     color: "bg-[#e8eee8]",
     label: "Currently Building",
     href: "https://github.com/alokthakur1472-creator/loconect",
+    demoHref: "https://loconect.vercel.app/",
   },
   {
     number: "02",
@@ -98,9 +103,32 @@ const projects = [
     color: "bg-[#eee9e2]",
     label: "Successfully Tested",
     href: "https://github.com/alokthakur1472-creator/Mikasa",
+    demoHref: undefined,
   },
   {
     number: "03",
+    name: "DocuMind AI",
+    category: "AI / RETRIEVAL-AUGMENTED GENERATION",
+    description:
+      "A document intelligence RAG assistant for asking grounded questions across research papers and company documents. Supports PDF, DOCX and TXT uploads, document extraction, semantic retrieval, Sentence Transformers embeddings, ChromaDB vector storage, OpenAI-generated answers and source citations with page references and excerpts.",
+    technologies: [
+      "React",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "Sentence Transformers",
+      "ChromaDB",
+      "OpenAI API",
+      "PyMuPDF",
+      "RAG",
+    ],
+    color: "bg-[#e8eee8]",
+    label: "Live AI Project",
+    href: "https://github.com/alokthakur1472-creator/DocuMind-AI",
+    demoHref: "https://documind-web-epl2.onrender.com/",
+  },
+  {
+    number: "04",
     name: "StockPilot",
     category: "FULL STACK INVENTORY MANAGEMENT",
     description:
@@ -113,13 +141,13 @@ const projects = [
       "MySQL",
       "REST APIs",
     ],
-    color: "bg-[#e8eee8]",
+    color: "bg-[#eee9e2]",
     label: "Full Stack Project",
     href: "https://github.com/alokthakur1472-creator/StockPilot",
+    demoHref: "https://stockpilot-frontend-ffrh.onrender.com/",
   },
-
-   {
-    number: "04",
+  {
+    number: "05",
     name: "SalesAI",
     category: "AI / MACHINE LEARNING",
     description:
@@ -133,12 +161,13 @@ const projects = [
       "Streamlit",
       "Plotly",
     ],
-    color: "bg-[#eee9e2]",
+    color: "bg-[#e8eee8]",
     label: "AI / ML Project",
     href: "https://github.com/alokthakur1472-creator/SalesAI",
+    demoHref:
+      "https://salesai-4pclppnmbenqwiakt9uexy.streamlit.app/",
   },
 ];
-
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -212,7 +241,7 @@ export default function Home() {
             href="#contact"
             className="hidden items-center gap-2 rounded-full bg-[#252823] px-5 py-3 text-xs font-medium text-white transition-all hover:bg-[#647c72] md:flex"
           >
-            Let&apos;s talk <ArrowUpRight size={14} />
+            Let's talk <ArrowUpRight size={14} />
           </a>
 
           <button
@@ -277,7 +306,7 @@ export default function Home() {
               animate="visible"
               className="mb-5 text-sm font-medium tracking-wide text-[#777873]"
             >
-              HELLO, I&apos;M ALOK THAKUR
+              HELLO, I'M ALOK THAKUR
             </motion.p>
 
             <motion.h1
@@ -299,7 +328,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.35 }}
               className="mt-8 max-w-lg text-base leading-8 text-[#777873] sm:text-lg"
             >
-              I&apos;m a Full Stack Developer passionate about creating
+              I'm a Full Stack Developer passionate about creating
               modern, intuitive and scalable web applications.
               I turn ideas into meaningful digital experiences.
             </motion.p>
@@ -387,9 +416,10 @@ export default function Home() {
               transition={{ type: "spring", stiffness: 180 }}
               className="profile-image relative z-10 aspect-[4/5] overflow-hidden rounded-[190px_190px_24px_24px] border-[9px] border-white shadow-[0_30px_80px_#303c3020]"
               style={{
-                backgroundImage: "url('/profile.png')",              }}
+                backgroundImage: "url('/profile.png')",
+              }}
               role="img"
-              aria-label="Temporary profile photo placeholder"
+              aria-label="Profile photo"
             />
 
             <motion.div
@@ -438,14 +468,14 @@ export default function Home() {
             className="pt-2"
           >
             <p className="text-lg leading-9 text-[#62635e]">
-              I&apos;m a developer who enjoys turning complex problems
+              I'm a developer who enjoys turning complex problems
               into simple, useful and beautiful digital products.
               I believe great software is built with a balance of
               thoughtful design, clean code and attention to detail.
             </p>
 
             <p className="mt-6 text-base leading-8 text-[#85867f]">
-              Currently, I&apos;m focused on full stack development,
+              Currently, I'm focused on full stack development,
               building real-world applications and continuously
               improving my engineering skills. I enjoy learning
               new technologies and bringing ideas to life.
@@ -510,7 +540,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="Selected work"
               title="Projects with purpose."
-              description="A selection of things I&apos;ve built while exploring ideas, solving problems and improving my development skills."
+              description="A selection of things I've built while exploring ideas, solving problems and improving my development skills."
             />
 
             <a
@@ -582,14 +612,28 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-4"
-                  >
-                    View on GitHub <ExternalLink size={14} />
-                  </a>
+                  {/* PROJECT LINKS */}
+                  <div className="mt-7 flex flex-wrap items-center gap-5">
+                    {project.demoHref && (
+                      <a
+                        href={project.demoHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#252823] px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-[#647c72]"
+                      >
+                        Live Demo <ExternalLink size={14} />
+                      </a>
+                    )}
+
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold transition-all hover:gap-3"
+                    >
+                      GitHub <SiGithub size={15} />
+                    </a>
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -611,23 +655,26 @@ export default function Home() {
 
             <div className="relative z-10 max-w-2xl">
               <span className="eyebrow !text-[#a9c1ae]">
-                Let&apos;s connect
+                Let's connect
               </span>
 
               <h2 className="mt-7 text-4xl font-semibold leading-tight tracking-[-0.06em] sm:text-6xl">
                 Have an idea?
                 <br />
-                Let&apos;s build it
+                Let's build it
                 <span className="text-[#a9c1ae]"> together.</span>
               </h2>
 
               <p className="mt-6 max-w-lg text-sm leading-8 text-white/55">
-                I&apos;m always open to discussing interesting projects,
+                I'm always open to discussing interesting projects,
                 creative ideas and opportunities to collaborate.
               </p>
 
+              {/* SAY HELLO - SINGLE ANCHOR, NO NESTED ANCHORS */}
               <a
-                href="mailto:alokthakur1472@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=alokthakur1472%40gmail.com&su=Hello%20Alok"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#252823] transition-all hover:bg-[#dce7df]"
               >
                 Say hello <ArrowUpRight size={17} />
@@ -648,7 +695,7 @@ export default function Home() {
           </a>
 
           <p className="text-xs text-[#85867f]">
-            c 2026 Alok Thakur. Built with care.
+            © 2026 Alok Thakur. Built with care.
           </p>
 
           <a
@@ -662,4 +709,3 @@ export default function Home() {
     </main>
   );
 }
-
